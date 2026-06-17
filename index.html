@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Abdurrahman Kayhan</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    color:white;
+    font-family:Arial;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+}
+
+.login{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(0,0,0,.8);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    z-index:10;
+}
+
+input,select,button{
+    padding:10px;
+    margin:10px;
+    width:220px;
+}
+
+#sonuc{
+    margin-top:15px;
+    font-size:25px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="login">
+    <h2>Yazılımcı Giriş Sistemi</h2>
+
+    <input type="text" id="isim" placeholder="Kullanıcı Adı">
+
+    <br>
+
+    <select id="cinsiyet">
+        <option value="kiz">Kız</option>
+        <option value="erkek">Erkek</option>
+    </select>
+
+    <br>
+
+    <button onclick="giris()">Giriş Yap</button>
+
+    <div id="sonuc"></div>
+</div>
+
+<script>
+function giris(){
+
+    let cinsiyet =
+    document.getElementById("cinsiyet").value;
+
+    if(cinsiyet=="kiz"){
+        document.getElementById("sonuc").innerHTML=
+        "❤️ I LOVE YOU ❤️";
+    }else{
+        document.getElementById("sonuc").innerHTML=
+        "⚠️ Bu site güvensizdir, bilginize.";
+    }
+}
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const letters=
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+
+const fontSize=16;
+const columns=canvas.width/fontSize;
+
+const drops=[];
+
+for(let x=0;x<columns;x++){
+    drops[x]=1;
+}
+
+function draw(){
+
+    ctx.fillStyle="rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ff00";
+    ctx.font=fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+
+        const text=
+        letters[Math.floor(Math.random()*letters.length)];
+
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize>canvas.height &&
+        Math.random()>0.975){
+            drops[i]=0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw,35);
+</script>
+
+</body>
+</html>
